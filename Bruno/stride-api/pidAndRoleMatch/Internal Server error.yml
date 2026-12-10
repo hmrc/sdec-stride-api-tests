@@ -20,7 +20,7 @@ runtime:
     - name: TEAM
       value: someTeam
     - name: STAFF_PID
-      value: THREADSTUB0001
+      value: ERROR0000500
 
 settings:
   encodeUrl: true

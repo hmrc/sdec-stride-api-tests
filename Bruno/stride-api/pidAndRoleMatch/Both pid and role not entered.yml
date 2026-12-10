@@ -18,9 +18,9 @@ http:
 runtime:
   variables:
     - name: TEAM
-      value: someTeam
+      value:
     - name: STAFF_PID
-      value: THREADSTUB0001
+      value:
 
 settings:
   encodeUrl: true

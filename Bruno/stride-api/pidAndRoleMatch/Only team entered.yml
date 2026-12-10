@@ -8,12 +8,19 @@ http:
   url: "{{env}}/sdec-ipaas-stub/api/v1/thread/pid/:pid/team/:team"
   params:
     - name: pid
-      value: ""
+      value: "{{STAFF_PID}}"
       type: path
     - name: team
-      value: ""
+      value: "{{TEAM}}"
       type: path
   auth: inherit
+
+runtime:
+  variables:
+    - name: TEAM
+      value: someTeam
+    - name: STAFF_PID
+      value:
 
 settings:
   encodeUrl: true
