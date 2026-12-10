@@ -1,0 +1,27 @@
+info:
+  name: Team field does not exist
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{env}}/sdec-ipaas-stub/api/v1/thread/pid/:pid/"
+  params:
+    - name: pid
+      value: ""
+      type: path
+  auth: inherit
+
+runtime:
+  variables:
+    - name: TEAM
+      value: someTeam
+    - name: STAFF_PID
+      value: ""
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
