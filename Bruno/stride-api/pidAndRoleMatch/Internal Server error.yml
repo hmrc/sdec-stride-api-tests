@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{env}}/sdec-ipaas-stub/api/v1/thread/pid/:pid/team/:team"
+  url: "{{HOST}}/sdec-ipaas-stub/api/v1/thread/pid/:pid/team/:team"
   params:
     - name: pid
       value: "{{STAFF_PID}}"
@@ -21,6 +21,10 @@ runtime:
       value: someTeam
     - name: STAFF_PID
       value: ERROR0000500
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "500"
 
 settings:
   encodeUrl: true
