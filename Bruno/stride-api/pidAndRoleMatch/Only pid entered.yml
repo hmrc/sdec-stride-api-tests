@@ -1,0 +1,34 @@
+info:
+  name: Only pid entered
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{HOST}}/sdec-ipaas-stub/api/v1/thread/pid/:pid/team/:team"
+  params:
+    - name: pid
+      value: "{{STAFF_PID}}"
+      type: path
+    - name: team
+      value: "{{TEAM}}"
+      type: path
+  auth: inherit
+
+runtime:
+  variables:
+    - name: TEAM
+      value: ""
+    - name: STAFF_PID
+      value: THREADSTUB0001
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "400"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
