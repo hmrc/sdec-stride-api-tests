@@ -22,7 +22,7 @@ runtime:
     - name: STAFF_PID
       value: ""
   assertions:
-    - expression: res.ststus
+    - expression: res.status
       operator: eq
       value: "400"
 
