@@ -2,7 +2,7 @@
 
 # sdec-stride-api-tests
 
-<SERVICE_NAME> API tests.
+SDEC_STRIDE_API_TESTS
 
 ## Pre-requisites
 
@@ -14,41 +14,22 @@ Start Mongo Docker container as follows:
 docker run --rm -d -p 27017:27017 --name mongo percona/percona-server-mongodb:6.0
 ```
 
-Start `<SERVICE_MANAGER_PROFILE>` services as follows:
+Start `SDEC_STRIDE_API_TESTS` services as follows:
 
 ```bash
-sm2 --start <SERVICE_MANAGER_PROFILE>
+sm2 --start SDEC_STRIDE_API_TESTS
 ```
 
-## Tests
+## Running the Bruno Collection Locally
+Follow the steps below to import and execute the collection in your local environment:
 
-Run tests as follows:
-
-* Argument `<environment>` must be `local`, `dev`, `qa` or `staging`.
-
-```bash
-./run-tests.sh <environment>
-```
-
-## Scalafmt
-
-Check all project files are formatted as expected as follows:
-
-```bash
-sbt scalafmtCheckAll scalafmtCheck
-```
-
-Format `*.sbt` and `project/*.scala` files as follows:
-
-```bash
-sbt scalafmtSbt
-```
-
-Format all project files as follows:
-
-```bash
-sbt scalafmtAll
-```
+* Check Out Branch: In your local Git repository, pull and switch to the branch where you intend to work or make updates.
+* Launch Bruno: Open the Bruno desktop application.
+* Open Collection: Click on Open Collection on the home screen.
+* Select Directory: Navigate to your local repository directory and select the bruno folder.
+* Select Environment: In the top-right corner, set the active environment to Local.
+* Execute Requests: The collection is now loaded in your workspace and ready for execution.
+* Syncing Updates: Any changes, additions, or updates made to requests within Bruno are automatically saved directly to the local repository files, ready to be committed to version control.
 
 ## License
 
