@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{HOST}}/sdec-ipaas-stub/api/v1/thread/pid/:pid/team/:team"
+  url: "{{HOST}}/sdec-stride-api/api/v1/thread/pid/:pid/team/:team"
   params:
     - name: pid
       value: "{{STAFF_PID}}"

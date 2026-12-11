@@ -1,0 +1,34 @@
+info:
+  name: updateStaff
+  type: http
+  seq: 1
+
+http:
+  method: PUT
+  url: "{{HOST}}/sdec-stride-api/api/v1/staff"
+  body:
+    type: json
+    data: |-
+      {
+        "pid": "DEF456",
+        "fullName": "Alex Taylor",
+        "emailAddress": "alex.taylor@example.co.uk",
+        "defaultRole": "SDEC_ChildBenefits_FileExchange_User",
+        "allRoles": [
+          "SDEC_VCSO_FileExchange_User",
+          "SDEC_ChildBenefits_FileExchange_User"
+        ]
+      }
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
