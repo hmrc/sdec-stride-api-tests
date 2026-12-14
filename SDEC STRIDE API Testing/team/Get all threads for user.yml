@@ -1,0 +1,52 @@
+info:
+  name: Get all threads for user
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{HOST}}/sdec-stride-api/api/v1/thread/pid/:pid/team/:team"
+  params:
+    - name: pid
+      value: "{{STAFF_PID}}"
+      type: path
+    - name: team
+      value: "{{TEAM}}"
+      type: path
+  auth: inherit
+
+runtime:
+  variables:
+    - name: TEAM
+      value: someTeam
+    - name: STAFF_PID
+      value: THREADSTUB0001
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isJson
+    - expression: res.body
+      operator: isArray
+    - expression: res.body[0].reference
+      operator: isDefined
+    - expression: res.body[0].caseReference
+      operator: isDefined
+    - expression: res.body[0].contactName
+      operator: isDefined
+    - expression: res.body[0].status
+      operator: isDefined
+    - expression: res.body[0].lastReplyDate
+      operator: isDefined
+    - expression: res.body[0].deadline
+      operator: isDefined
+    - expression: res.body[0].contactStatus
+      operator: isDefined
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

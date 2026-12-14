@@ -2,12 +2,17 @@ name: 1-Local
 color: "#2E8A54"
 variables:
   - name: HOST
-    value: http://localhost:4999
+    value: http://localhost:4010
+    description: ""
   - name: THREAD_REFERENCE
     value: DEF12345123412
+    description: ""
   - name: FILE_ID
     value: ""
+    description: ""
   - name: STAFF_PID
     value: THREADSTUB0001
+    description: ""
   - name: TEAM
     value: ""
+    description: ""
