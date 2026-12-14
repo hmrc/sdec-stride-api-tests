@@ -1,5 +1,5 @@
 info:
-  name: updateStaff with incorrect Role
+  name: Update staff with incorrect role
   type: http
   seq: 4
 
@@ -12,7 +12,7 @@ http:
       {
         "pid": "DEF456",
         "fullName": "Alex Taylor",
-        "emailAddress": "alex.taylor@example.co.uk",
+        "emailAddress": "alex.taylor@example.com",
         "defaultRole": "User",
         "allRoles": [
           "FileExchange_User",

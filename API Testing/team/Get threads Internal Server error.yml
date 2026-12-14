@@ -1,7 +1,7 @@
 info:
-  name: "Only team entered "
+  name: Get threads internal server error
   type: http
-  seq: 3
+  seq: 6
 
 http:
   method: GET
@@ -20,11 +20,11 @@ runtime:
     - name: TEAM
       value: someTeam
     - name: STAFF_PID
-      value: ""
+      value: ERROR0000500
   assertions:
     - expression: res.status
       operator: eq
-      value: "400"
+      value: "500"
 
 settings:
   encodeUrl: true

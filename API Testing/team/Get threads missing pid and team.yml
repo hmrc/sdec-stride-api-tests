@@ -1,5 +1,5 @@
 info:
-  name: Both pid and role not entered
+  name: Get threads missing pid and team
   type: http
   seq: 4
 

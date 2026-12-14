@@ -1,7 +1,7 @@
 info:
-  name: updateStaff
+  name: Update staff 500 error
   type: http
-  seq: 1
+  seq: 3
 
 http:
   method: PUT
@@ -10,9 +10,9 @@ http:
     type: json
     data: |-
       {
-        "pid": "DEF456",
+        "pid": "ERROR0000500",
         "fullName": "Alex Taylor",
-        "emailAddress": "alex.taylor@example.co.uk",
+        "emailAddress": "alex.taylor@example.com",
         "defaultRole": "SDEC_ChildBenefits_FileExchange_User",
         "allRoles": [
           "SDEC_VCSO_FileExchange_User",
@@ -24,7 +24,7 @@ runtime:
   assertions:
     - expression: res.status
       operator: eq
-      value: "200"
+      value: "500"
 
 settings:
   encodeUrl: true

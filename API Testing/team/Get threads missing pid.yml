@@ -1,7 +1,7 @@
 info:
-  name: Internal Server error
+  name: Get threads missing pid
   type: http
-  seq: 6
+  seq: 3
 
 http:
   method: GET
@@ -20,11 +20,11 @@ runtime:
     - name: TEAM
       value: someTeam
     - name: STAFF_PID
-      value: ERROR0000500
+      value: ""
   assertions:
     - expression: res.status
       operator: eq
-      value: "500"
+      value: "400"
 
 settings:
   encodeUrl: true

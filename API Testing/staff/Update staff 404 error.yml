@@ -1,18 +1,18 @@
 info:
-  name: UpdateStaff500Error
+  name: Update staff 404 error
   type: http
-  seq: 3
+  seq: 2
 
 http:
   method: PUT
-  url: "{{HOST}}/sdec-stride-api/api/v1/staff"
+  url: "{{HOST}}/sdec-stride-api/api/v1/staffs"
   body:
     type: json
     data: |-
       {
-        "pid": "ERROR0000500",
+        "pid": "DEF456",
         "fullName": "Alex Taylor",
-        "emailAddress": "alex.taylor@example.co.uk",
+        "emailAddress": "alex.taylor@example.com",
         "defaultRole": "SDEC_ChildBenefits_FileExchange_User",
         "allRoles": [
           "SDEC_VCSO_FileExchange_User",
@@ -24,7 +24,7 @@ runtime:
   assertions:
     - expression: res.status
       operator: eq
-      value: "500"
+      value: "404"
 
 settings:
   encodeUrl: true
