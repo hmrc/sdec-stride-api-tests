@@ -15,7 +15,7 @@ http:
         "emailAddress": "alex.taylor@example.co.uk",
         "defaultRole": "SDEC_ChildBenefits_FileExchange_User",
         "allRoles": [
-          "SDEC_VCSO_FileExchange_User",
+          "",
           "SDEC_ChildBenefits_FileExchange_User"
         ]
       }
