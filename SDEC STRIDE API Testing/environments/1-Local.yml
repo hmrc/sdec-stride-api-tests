@@ -4,9 +4,6 @@ variables:
   - name: HOST
     value: http://localhost:4010
     description: ""
-  - name: THREAD_REFERENCE
-    value: DEF12345123412
-    description: ""
   - name: FILE_ID
     value: ""
     description: ""
@@ -15,4 +12,7 @@ variables:
     description: ""
   - name: TEAM
     value: ""
+    description: ""
+  - name: THREAD_REFERENCE
+    value: KL897865432211
     description: ""
