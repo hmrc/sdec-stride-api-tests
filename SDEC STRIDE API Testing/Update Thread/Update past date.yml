@@ -1,7 +1,7 @@
 info:
-  name: Update name message and date
+  name: Update past date
   type: http
-  seq: 1
+  seq: 4
 
 http:
   method: PUT
@@ -18,9 +18,9 @@ http:
         "message": "some_update_message",
         "requestedItems": [],
         "requestedBy": {
-          "day": 22,
+          "day": 12,
           "month": 12,
-          "year": 26
+          "year": 2026
         }
       }
   auth: inherit
