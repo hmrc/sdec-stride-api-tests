@@ -1,0 +1,28 @@
+info:
+  name: Create thread with 503 error
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{HOST}}/sdec-stride-api/api/v1/thread"
+  body:
+    type: json
+    data: '{ "pid": "MLL013", "team": "SDEC_VAT_User"}'
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "500"
+    - expression: res.body.downstreamStatus
+      operator: eq
+      value: "503"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

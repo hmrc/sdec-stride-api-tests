@@ -1,0 +1,37 @@
+info:
+  name: Invalid thread 400 error
+  type: http
+  seq: 10
+
+http:
+  method: POST
+  url: "{{HOST}}/sdec-stride-api/api/v1/thread"
+  body:
+    type: json
+    data: '{ "pid": "STR014", "team": "SDEC_VAT_User"}'
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        test("thread reference should matchthe expected format" , function () {
+          const body = res.getBody();
+          const threadReferenceNumber = body.threadReference;
+          expect(typeof threadReferenceNumber).to.equal("string")
+          const regex = /^[A-Z0-9]{14}$/
+          expect(regex.test(threadReferenceNumber)).to.equal(true)
+
+
+        })
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "400"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
