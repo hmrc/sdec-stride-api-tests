@@ -1,0 +1,28 @@
+info:
+  name: Missing pid 400 error
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "{{HOST}}/sdec-stride-api/api/v1/thread"
+  body:
+    type: json
+    data: '{ "pid": "", "team": "SDEC_VAT_User"}'
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "400"
+    - expression: res.body.message
+      operator: eq
+      value: Incompatible payload sent
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

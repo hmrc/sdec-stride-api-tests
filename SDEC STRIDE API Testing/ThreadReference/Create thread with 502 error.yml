@@ -1,0 +1,28 @@
+info:
+  name: Create thread with 502 error
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{HOST}}/sdec-stride-api/api/v1/thread"
+  body:
+    type: json
+    data: '{ "pid": "MLL014", "team": "SDEC_VAT_User"}'
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "500"
+    - expression: res.body.downstreamStatus
+      operator: eq
+      value: "502"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
